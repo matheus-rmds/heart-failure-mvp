@@ -1,0 +1,40 @@
+{
+  "dataset": "Heart Failure Clinical Records (UCI, id 519)",
+  "source_url": "https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records",
+  "license": "CC BY 4.0",
+  "target": {
+    "name": "DEATH_EVENT",
+    "classes": { "0": "sobreviveu", "1": "óbito" }
+  },
+  "excluded_features": [
+    {
+      "name": "time",
+      "reason": "Período de acompanhamento em dias, só conhecido após o desfecho. Usá-la causaria vazamento de informação."
+    }
+  ],
+  "features": [
+    { "name": "age", "label": "Idade", "type": "integer", "unit": "anos",
+      "observed_min": 40, "observed_max": 95, "valid_min": 18, "valid_max": 120 },
+    { "name": "anaemia", "label": "Anemia", "type": "binary",
+      "options": { "0": "Não", "1": "Sim" } },
+    { "name": "creatinine_phosphokinase", "label": "Nível de CPK", "type": "integer", "unit": "mcg/L",
+      "observed_min": 23, "observed_max": 7861, "valid_min": 0, "valid_max": 20000 },
+    { "name": "diabetes", "label": "Diabetes", "type": "binary",
+      "options": { "0": "Não", "1": "Sim" } },
+    { "name": "ejection_fraction", "label": "Fração de ejeção", "type": "integer", "unit": "%",
+      "observed_min": 14, "observed_max": 80, "valid_min": 1, "valid_max": 100 },
+    { "name": "high_blood_pressure", "label": "Hipertensão", "type": "binary",
+      "options": { "0": "Não", "1": "Sim" } },
+    { "name": "platelets", "label": "Plaquetas", "type": "float", "unit": "kiloplaquetas/mL (conforme o UCI)",
+      "observed_min": 25100, "observed_max": 850000, "valid_min": 10000, "valid_max": 1000000 },
+    { "name": "serum_creatinine", "label": "Creatinina sérica", "type": "float", "unit": "mg/dL",
+      "observed_min": 0.5, "observed_max": 9.4, "valid_min": 0.1, "valid_max": 20 },
+    { "name": "serum_sodium", "label": "Sódio sérico", "type": "integer", "unit": "mEq/L",
+      "observed_min": 113, "observed_max": 148, "valid_min": 100, "valid_max": 170 },
+    { "name": "sex", "label": "Sexo", "type": "binary",
+      "options": { "0": "Mulher", "1": "Homem" },
+      "note": "O UCI informa apenas 'woman or man'. O mapeamento 0/1 foi inferido pelas contagens relatadas na literatura (105 mulheres e 194 homens)." },
+    { "name": "smoking", "label": "Fumante", "type": "binary",
+      "options": { "0": "Não", "1": "Sim" } }
+  ]
+}
