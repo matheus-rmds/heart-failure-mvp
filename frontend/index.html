@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previsão de Óbito em Insuficiência Cardíaca</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Previsão de Óbito em Insuficiência Cardíaca</h1>
+      <p class="subtitle">
+        Informe os dados clínicos do paciente para consultar a previsão do
+        modelo de machine learning.
+      </p>
+      <p class="disclaimer" role="note">
+        <strong>Exercício acadêmico!</strong><br>
+        O modelo tem desempenho modesto e
+        não deve ser usado para decisões clínicas.
+      </p>
+    </header>
+
+    <form id="prediction-form">
+      <fieldset>
+        <legend>Dados gerais</legend>
+
+        <div class="field">
+          <label for="age">Idade (anos)</label>
+          <input type="number" id="age" name="age" min="18" max="120" step="1" required>
+          <small>Faixa aceita: 18 a 120</small>
+        </div>
+
+        <div class="field">
+          <label for="sex">Sexo</label>
+          <select id="sex" name="sex" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Mulher</option>
+            <option value="1">Homem</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="smoking">Fumante</label>
+          <select id="smoking" name="smoking" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Não</option>
+            <option value="1">Sim</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Histórico clínico</legend>
+
+        <div class="field">
+          <label for="anaemia">Anemia</label>
+          <select id="anaemia" name="anaemia" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Não</option>
+            <option value="1">Sim</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="diabetes">Diabetes</label>
+          <select id="diabetes" name="diabetes" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Não</option>
+            <option value="1">Sim</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="high_blood_pressure">Hipertensão</label>
+          <select id="high_blood_pressure" name="high_blood_pressure" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Não</option>
+            <option value="1">Sim</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Exames</legend>
+
+        <div class="field">
+          <label for="ejection_fraction">Fração de ejeção (%)</label>
+          <input type="number" id="ejection_fraction" name="ejection_fraction" min="1" max="100" step="1" required>
+          <small>Faixa aceita: 1 a 100</small>
+        </div>
+
+        <div class="field">
+          <label for="serum_creatinine">Creatinina sérica (mg/dL)</label>
+          <input type="number" id="serum_creatinine" name="serum_creatinine" min="0.1" max="20" step="any" required>
+          <small>Faixa aceita: 0,1 a 20</small>
+        </div>
+
+        <div class="field">
+          <label for="serum_sodium">Sódio sérico (mEq/L)</label>
+          <input type="number" id="serum_sodium" name="serum_sodium" min="100" max="170" step="1" required>
+          <small>Faixa aceita: 100 a 170</small>
+        </div>
+
+        <div class="field">
+          <label for="creatinine_phosphokinase">Nível de CPK (mcg/L)</label>
+          <input type="number" id="creatinine_phosphokinase" name="creatinine_phosphokinase" min="0" max="20000" step="1" required>
+          <small>Faixa aceita: 0 a 20.000</small>
+        </div>
+
+        <div class="field">
+          <label for="platelets">Plaquetas</label>
+          <input type="number" id="platelets" name="platelets" min="10000" max="1000000" step="any" required>
+          <small>Faixa aceita: 10.000 a 1.000.000</small>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="submit-button">Consultar previsão</button>
+        <button type="reset" class="secondary">Limpar</button>
+      </div>
+
+      <div class="examples">
+        <span>Preencher com um exemplo:</span>
+        <button type="button" class="link" data-example="exampleA">Exemplo A</button>
+        <button type="button" class="link" data-example="exampleB">Exemplo B</button>
+      </div>
+    </form>
+
+    <section id="result" aria-live="polite"></section>
+
+    <footer>
+      <a href="/openapi/">Documentação da API (OpenAPI)</a>
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

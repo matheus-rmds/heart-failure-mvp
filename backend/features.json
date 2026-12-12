@@ -13,7 +13,7 @@
     }
   ],
   "features": [
-    { "name": "age", "label": "Idade", "type": "integer", "unit": "anos",
+    { "name": "age", "label": "Idade", "type": "float", "unit": "anos",
       "observed_min": 40, "observed_max": 95, "valid_min": 18, "valid_max": 120 },
     { "name": "anaemia", "label": "Anemia", "type": "binary",
       "options": { "0": "Não", "1": "Sim" } },

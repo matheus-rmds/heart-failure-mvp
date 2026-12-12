@@ -1,0 +1,39 @@
+{
+  "algorithm": "SVM",
+  "pipeline_steps": [
+    "scaler",
+    "model"
+  ],
+  "sklearn_version": "1.6.1",
+  "feature_names": [
+    "age",
+    "anaemia",
+    "creatinine_phosphokinase",
+    "diabetes",
+    "ejection_fraction",
+    "high_blood_pressure",
+    "platelets",
+    "serum_creatinine",
+    "serum_sodium",
+    "sex",
+    "smoking"
+  ],
+  "target_column": "DEATH_EVENT",
+  "excluded_columns": [
+    "time"
+  ],
+  "random_seed": 42,
+  "trained_on": "training set only",
+  "cross_validation_metrics": {
+    "accuracy": 0.7700709219858157,
+    "precision": 0.6223801609392536,
+    "recall": 0.762,
+    "f1": 0.6806368080691643
+  },
+  "test_metrics": {
+    "accuracy": 0.6666666666666666,
+    "precision": 0.47619047619047616,
+    "recall": 0.5263157894736842,
+    "f1": 0.5
+  }
+}
