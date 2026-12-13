@@ -93,7 +93,7 @@ function showResult(data) {
     createElement(
       "p",
       "result__note",
-      "Estimativa de um modelo com desempenho modesto; não substitui a avaliação médica.",
+      "Estimativa de um modelo com desempenho modesto, não substitui a avaliação médica.",
     ),
   );
   resultSection.replaceChildren(card);

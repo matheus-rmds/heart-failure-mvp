@@ -72,7 +72,7 @@ def test_model_meets_performance_requirements(model, holdout_data):
     X_test, y_test = holdout_data
     metrics = compute_metrics(y_test, model.predict(X_test))
     violations = find_violations(metrics)
-    assert not violations, "Modelo reprovado: " + "; ".join(violations)
+    assert not violations, "Modelo reprovado: " + ", ".join(violations)
 
 @pytest.mark.parametrize(
     "trivial_model",
