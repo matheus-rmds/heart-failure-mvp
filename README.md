@@ -94,7 +94,7 @@ A suíte em `backend/tests/` valida o modelo, a API e o alinhamento com o front-
 
 ## Boas Práticas de Desenvolvimento de Software Seguro
 
-Como este projeto lida com dados clínicos — considerados **dados pessoais sensíveis** pela LGPD —, a aplicação de boas práticas da disciplina de Desenvolvimento de Software Seguro ajuda a proteger a privacidade dos pacientes e a integridade do sistema em um cenário real:
+Como este projeto lida com dados clínicos considerados dados pessoais sensíveis pela LGPD, a aplicação de boas práticas da disciplina de Desenvolvimento de Software Seguro ajuda a proteger a privacidade dos pacientes e a integridade do sistema em um cenário real:
 
 * Anonimização e Privacy by Design: Embora o dataset público não contenha nomes ou CPFs, a combinação de variáveis clínicas e demográficas (como idade, sexo e hábitos) pode permitir a reidentificação indireta de pacientes em amostras pequenas. Em produção, recomenda-se aplicar técnicas de anonimização ou generalização (como faixas etárias) antes do treinamento do modelo.
 * Minimização e Não Persistência de Dados: A API foi projetada para receber apenas os 12 atributos necessários para a predição em memória, sem salvar os dados enviados pelos usuários em banco de dados ou logs, reduzindo o risco de vazamento.
