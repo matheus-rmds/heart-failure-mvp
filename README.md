@@ -92,18 +92,9 @@ A suíte em `backend/tests/` valida o modelo, a API e o alinhamento com o front-
 | Precisão | 0,40 | Superar a prevalência da classe (~0,32) e evitar alertas indiscriminados |
 | F1-Score | 0,45 | Manter equilíbrio mínimo entre precisão e recall |
 
-## Boas Práticas de Desenvolvimento de Software Seguro
-
-Como este projeto lida com dados clínicos considerados dados pessoais sensíveis pela LGPD, a aplicação de boas práticas da disciplina de Desenvolvimento de Software Seguro ajuda a proteger a privacidade dos pacientes e a integridade do sistema em um cenário real:
-
-* Anonimização e Privacy by Design: Embora o dataset público não contenha nomes ou CPFs, a combinação de variáveis clínicas e demográficas (como idade, sexo e hábitos) pode permitir a reidentificação indireta de pacientes em amostras pequenas. Em produção, recomenda-se aplicar técnicas de anonimização ou generalização (como faixas etárias) antes do treinamento do modelo.
-* Minimização e Não Persistência de Dados: A API foi projetada para receber apenas os 12 atributos necessários para a predição em memória, sem salvar os dados enviados pelos usuários em banco de dados ou logs, reduzindo o risco de vazamento.
-* Comunicação Segura e Controle de Acesso: Em um ambiente hospitalar, a comunicação entre o frontend e o backend deve utilizar HTTPS com TLS para evitar interceptação de dados em trânsito, além de exigir autenticação para restringir o uso da ferramenta a profissionais autorizados.
-* Integridade do Modelo e Validação de Entrada: Como arquivos serializados (`.pkl`) podem ser adulterados, recomenda-se verificar o hash SHA-256 do modelo antes de carregá-lo no back-end. Além disso, a validação dos campos de entrada (`schemas.py`) evita falhas causadas por dados malformados ou fora do domínio esperado.
-
 ## API
 
-Backeend desenvolvido em Flask, Flask-OpenAPI3 e Pydantic, carregando o modelo uma única vez na inicialização. Os limites de cada atributo são centralizados em `backend/features.json`.
+Backend desenvolvido em Flask, Flask-OpenAPI3 e Pydantic, carregando o modelo uma única vez na inicialização. Os limites de cada atributo são centralizados em `backend/features.json`.
 
 Exemplo de requisição:
 ```json
@@ -126,11 +117,14 @@ Exemplo de resposta:
 - `warnings`: alerta quando um valor é clinicamente plausível, mas está fora da faixa observada no treino.
 - Entradas com campos ausentes, desconhecidos ou fora dos limites retornam HTTP 422.
 
-## Segurança e privacidade de dados
+## Boas Práticas de Desenvolvimento de Software Seguro
 
-- Anonimização: O dataset utilizado já é anonimizado na origem (sem nomes, documentos ou identificadores diretos). Em um cenário real com prontuários médicos (dados sensíveis pela LGPD), seria necessário remover identificadores diretos, aplicar pseudonimização e generalizar atributos como idade em faixas para reduzir risco de reidentificação.
-- Validação e defesa na API: Todas as entradas passam por validação estrita de schema e faixa de valores via Pydantic antes de chegarem ao modelo, mitigando injeção de dados malformados.
-- Trânsito e armazenamento: Em produção, a API deve operar exclusivamente sobre HTTPS, sem registrar dados clínicos sensíveis em logs de aplicação.
+Como este projeto lida com dados clínicos considerados dados pessoais sensíveis pela LGPD, a aplicação de boas práticas da disciplina de Desenvolvimento de Software Seguro ajuda a proteger a privacidade dos pacientes e a integridade do sistema em um cenário real:
+
+* Anonimização e Privacy by Design: Embora o dataset público não contenha nomes ou CPFs, a combinação de variáveis clínicas e demográficas (como idade, sexo e hábitos) pode permitir a reidentificação indireta de pacientes em amostras pequenas. Em produção, recomenda-se aplicar técnicas de anonimização ou generalização (como faixas etárias) antes do treinamento do modelo.
+* Minimização e Não Persistência de Dados: A API foi projetada para receber apenas os 11 atributos necessários para a predição em memória, sem salvar os dados enviados pelos usuários em banco de dados ou logs, reduzindo o risco de vazamento.
+* Comunicação Segura e Controle de Acesso: Em um ambiente hospitalar, a comunicação entre o frontend e o backend deve utilizar HTTPS com TLS para evitar interceptação de dados em trânsito, além de exigir autenticação para restringir o uso da ferramenta a profissionais autorizados.
+* Integridade do Modelo e Validação de Entrada: Como arquivos serializados (`.pkl`) podem ser adulterados, recomenda-se verificar o hash SHA-256 do modelo antes de carregá-lo no back-end. Além disso, a validação dos campos de entrada (`schemas.py`) evita falhas causadas por dados malformados ou fora do domínio esperado.
 
 ## Limitações
 
