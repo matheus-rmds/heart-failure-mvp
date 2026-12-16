@@ -130,7 +130,7 @@ Exemplo de resposta:
 
 ## Vídeo de apresentação
 
-_Link do vídeo: a ser adicionado._
+Link do vídeo:
 
 ## Créditos
 
