@@ -96,8 +96,6 @@ A suíte em `backend/tests/` valida o modelo, a API e o alinhamento com o front-
 
 Backeend desenvolvido em Flask, Flask-OpenAPI3 e Pydantic, carregando o modelo uma única vez na inicialização. Os limites de cada atributo são centralizados em `backend/features.json`.
 
-**`POST /predict`**
-
 Exemplo de requisição:
 ```json
 {
