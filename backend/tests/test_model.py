@@ -19,7 +19,7 @@ TARGET_COLUMN = "DEATH_EVENT"
 
 #requisitos minimos de desempenho para a classe de obito
 MIN_RECALL = 0.50       #o modelo deve identificar pelo menos metade dos obitos
-MIN_PRECISION = 0.40    #acima da frequencia de obitos (cerca de 0,32)
+MIN_PRECISION = 0.40    #acima da frequencia de obitos
 MIN_F1 = 0.45           #equilibrio entre precisao e recall
 
 @pytest.fixture(scope="module")
