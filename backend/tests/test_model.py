@@ -30,7 +30,7 @@ def model():
 @pytest.fixture(scope="module")
 def holdout_data():
     #conjunto de testes que o modelo nunca viu durante o treino
-    X_test = pd.read_csv(DATA_DIR / "x_test.csv")
+    X_test = pd.read_csv(DATA_DIR / "X_test.csv")
     y_test = pd.read_csv(DATA_DIR / "y_test.csv")[TARGET_COLUMN]
     return X_test, y_test
 

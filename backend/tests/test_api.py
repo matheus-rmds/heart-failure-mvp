@@ -18,7 +18,7 @@ def client():
 @pytest.fixture()
 def valid_payload():
     #dados de um paciente do conjunto de teste para api
-    X_test = pd.read_csv(DATA_DIR / "x_test.csv")
+    X_test = pd.read_csv(DATA_DIR / "X_test.csv")
     return json.loads(X_test.iloc[[0]].to_json(orient="records"))[0]
 
 def test_feature_order_matches_training_metadata():
