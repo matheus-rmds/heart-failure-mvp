@@ -59,7 +59,7 @@ class PredictionRequest(BaseModel):
     )
 
 class PredictionResponse(BaseModel):
-    """resultado da previso do modelo"""
+    """resultado da previsao do modelo"""
     prediction: Literal[0, 1] = Field(
         ..., description="Classe prevista (0 = sobreviveu, 1 = óbito)"
     )
