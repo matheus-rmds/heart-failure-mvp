@@ -40,7 +40,7 @@ heart-failure-mvp/
 ## Dataset e Notebook
 
 - Dataset: Heart Failure Clinical Records [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5Z89R.
-- Composição: 299 registros clínicos (Faisalabad, Paquistão, 2015) com 12 atributos e a variável-alvo `DEATH_EVENT` (0 = sobreviveu, 1 = óbito). Licença CC BY 4.0.
+- Composição: 299 registros clínicos (Faisalabad, Paquistão, 2015) com 11 atributos e a variável-alvo `DEATH_EVENT` (0 = sobreviveu, 1 = óbito). Licença CC BY 4.0.
 - Pré-processamento: A coluna `time` (tempo de acompanhamento) foi removida por caracterizar vazamento de dados, restando 11 atributos preditores.
 - Notebook: O arquivo `notebook/Heart_Failure_MVP.ipynb` executa de forma independente no Google Colab carregando o CSV diretamente via URL deste repositório. Contém a análise exploratória, pipelines com padronização, comparação de algoritmos (KNN, Árvore de Classificação, Naive Bayes e SVM), otimização de hiperparâmetros e exportação do modelo.
 
