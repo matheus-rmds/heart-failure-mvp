@@ -133,7 +133,7 @@ Como este projeto lida com dados clínicos considerados dados pessoais sensívei
 
 ## Vídeo de apresentação
 
-Link do vídeo:
+Link do vídeo: https://youtu.be/Chsqb8iDIJk
 
 ## Créditos
 
